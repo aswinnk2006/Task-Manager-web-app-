@@ -12,76 +12,80 @@
     <h1>TaskFlow</h1>
     <p>Plan your day. Finish what matters.</p>
     <form id="loginForm">
-      <input type="email" placeholder="Email" aria-label="Email" autocomplete="off">
-      <input type="password" placeholder="Password" aria-label="Password" autocomplete="off">
-      <button type="submit">Login</button>
+      <input type="email" placeholder="Email" aria-label="Email">
+      <input type="password" placeholder="Password" aria-label="Password">
+      <button class="primary">Login</button>
     </form>
   </section>
 
   <div id="appPage" hidden>
-  <nav class="themes" aria-label="Choose theme">
-    <button type="button" data-theme="light">Light</button>
-    <button type="button" data-theme="dark">Dark</button>
-    <button type="button" data-theme="nature">Nature</button>
-    <button type="button" data-theme="sunset">Sunset</button>
-  </nav>
+    <nav class="themes" aria-label="Theme">
+      <button data-theme="light">Light</button>
+      <button data-theme="dark">Dark</button>
+      <button data-theme="nature">Nature</button>
+      <button data-theme="sunset">Sunset</button>
+    </nav>
 
-  <main class="app">
-    <header>
-      <div>
-        <h1>TaskFlow</h1>
-        <p id="today"></p>
+    <main id="dashboard">
+      <h1>TaskFlow</h1>
+      <p id="today" class="muted"></p>
+
+      <div class="track">
+        <div id="panda">
+          <div id="bubble" hidden></div>
+          <svg class="body" viewBox="0 0 120 130" role="img" aria-label="Panda">
+            <filter id="fluff" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence baseFrequency="0.35" numOctaves="2"/>
+              <feDisplacementMap in="SourceGraphic" scale="7"/>
+            </filter>
+            <g filter="url(#fluff)">
+              <circle class="patch" cx="25" cy="24" r="16"/><circle class="patch" cx="95" cy="24" r="16"/>
+              <ellipse class="patch" cx="60" cy="112" rx="46" ry="34"/>
+              <ellipse class="white" cx="60" cy="54" rx="47" ry="43"/>
+            </g>
+            <g id="face">
+              <ellipse class="patch" cx="40" cy="53" rx="13" ry="16" transform="rotate(35 40 53)"/>
+              <ellipse class="patch" cx="80" cy="53" rx="13" ry="16" transform="rotate(-35 80 53)"/>
+              <g class="eyes">
+                <circle cx="43" cy="52" r="8" fill="#111"/><circle cx="77" cy="52" r="8" fill="#111"/>
+                <circle cx="46" cy="49" r="3" fill="#fff"/><circle cx="80" cy="49" r="3" fill="#fff"/>
+              </g>
+              <ellipse cx="28" cy="70" rx="8" ry="5" fill="#ff9fb2" opacity=".6"/>
+              <ellipse cx="92" cy="70" rx="8" ry="5" fill="#ff9fb2" opacity=".6"/>
+              <ellipse cx="60" cy="66" rx="6" ry="4" fill="#33262a"/>
+              <path id="mouth" d="M51 73q9 9 18 0" fill="none" stroke="#33262a" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <svg class="paws" viewBox="0 0 120 130" aria-hidden="true">
+            <ellipse class="patch" cx="24" cy="93" rx="15" ry="11"/>
+            <ellipse class="patch" cx="96" cy="93" rx="15" ry="11"/>
+          </svg>
+        </div>
       </div>
-    </header>
 
-    <div class="track">
-      <div id="teddy">
-        <div id="bubble" aria-live="polite" hidden></div>
-        <svg class="body" viewBox="0 0 120 130" role="img" aria-label="Teddy bear">
-          <defs>
-            <radialGradient id="furShade" cx="40%" cy="30%" r="75%">
-              <stop offset="0" style="stop-color:var(--soft)"/>
-              <stop offset="0.45" style="stop-color:var(--fur)"/>
-              <stop offset="1" style="stop-color:var(--deep)"/>
-            </radialGradient>
-          </defs>
-          <g fill="url(#furShade)">
-            <path d="M8 130Q10 72 60 70t52 60z"/>
-            <circle cx="28" cy="22" r="14"/><circle cx="92" cy="22" r="14"/>
-            <path d="M60 10C92 10 100 34 97 55S82 86 60 86 26 76 23 55 28 10 60 10z"/>
-          </g>
-          <circle cx="28" cy="22" r="6" class="soft"/><circle cx="92" cy="22" r="6" class="soft"/>
-          <g id="face">
-            <ellipse cx="60" cy="63" rx="20" ry="16" class="soft"/>
-            <path d="M36 37l16 5M84 37l-16 5" stroke="#1d110a" stroke-width="5" stroke-linecap="round"/>
-            <g class="eyes"><circle cx="45" cy="48" r="4"/><circle cx="75" cy="48" r="4"/></g>
-            <path d="M51 55q9-6 18 0-3 9-9 9t-9-9z"/>
-            <path id="mouth" d="M51 71q9 5 18 0" fill="none" stroke="#1d110a" stroke-width="2.5" stroke-linecap="round"/>
-          </g>
-        </svg>
-        <svg class="paws" viewBox="0 0 120 130" aria-hidden="true">
-          <g class="paw"><ellipse cx="20" cy="94" rx="15" ry="11"/><path d="M14 98v7M20 99v7M26 98v7"/></g>
-          <g class="paw"><ellipse cx="100" cy="94" rx="15" ry="11"/><path d="M94 98v7M100 99v7M106 98v7"/></g>
-        </svg>
-      </div>
-    </div>
+      <section class="stats">
+        <div><strong id="total">0</strong><span class="muted">Total tasks</span></div>
+        <div><strong id="completed">0</strong><span class="muted">Completed</span></div>
+        <div><strong id="pending">0</strong><span class="muted">Pending</span></div>
+      </section>
+      <div class="progress"><div id="bar"></div></div>
 
-    <section class="stats">
-      <div><strong id="total">0</strong><span>Total tasks</span></div>
-      <div><strong id="completed">0</strong><span>Completed</span></div>
-      <div><strong id="pending">0</strong><span>Pending</span></div>
-    </section>
+      <form id="taskForm" class="row">
+        <input id="taskInput" placeholder="What do you need to do?" aria-label="New task" maxlength="100" autocomplete="off">
+        <button class="primary">Add task</button>
+      </form>
+      <ul id="taskList"></ul>
+    </main>
 
-    <div class="progress"><div id="bar"></div></div>
-
-    <form id="taskForm">
-      <input id="taskInput" type="text" placeholder="What do you need to do?" aria-label="New task" maxlength="100" autocomplete="off">
-      <button type="submit">Add task</button>
-    </form>
-
-    <ul id="taskList"></ul>
-    <p id="empty">No tasks yet. Add your first one above.</p>
-  </main>
+    <main id="notesPage" hidden>
+      <button id="backBtn">Back</button>
+      <h2 id="noteTitle"></h2>
+      <form id="noteForm">
+        <textarea id="noteInput" rows="5" placeholder="Write your note" aria-label="Note" required></textarea>
+        <button class="primary">Save note</button>
+      </form>
+      <ul id="noteList"></ul>
+    </main>
   </div>
 
   <script src="script.js"></script>

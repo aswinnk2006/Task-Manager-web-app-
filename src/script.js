@@ -1,158 +1,163 @@
-const form = document.getElementById("taskForm");
-const input = document.getElementById("taskInput");
-const list = document.getElementById("taskList");
-const themeButtons = document.querySelectorAll(".themes button");
+const $ = (id) => document.getElementById(id);
+const STEPS = ["Started", "In progress", "Completed"];
 
-// Read from LocalStorage (returns the fallback if nothing is saved)
 function load(key, fallback) {
-  try {
-    return JSON.parse(localStorage.getItem(key)) ?? fallback;
-  } catch {
-    return fallback;
-  }
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
 }
-
-// Write to LocalStorage
 function save(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    console.warn("Could not save to LocalStorage");
-  }
+  try { localStorage.setItem(key, JSON.stringify(value)); }
+  catch { alert("Could not save in this browser"); }
+}
+// Create an element with text (safe from HTML injection)
+function make(tag, text = "", className = "") {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  el.className = className;
+  return el;
+}
+function button(text, onClick) {
+  const el = make("button", text);
+  el.addEventListener("click", onClick);
+  return el;
 }
 
-let tasks = load("taskflow-tasks", []);
-let theme = load("taskflow-theme", "light");
-
-// Draw the task list and update the counts
-function render() {
-  list.innerHTML = "";
-
-  tasks.forEach((task) => {
-    const li = document.createElement("li");
-    if (task.done) li.classList.add("done");
-
-    const check = document.createElement("input");
-    check.type = "checkbox";
-    check.checked = task.done;
-    check.setAttribute("aria-label", "Mark as completed: " + task.text);
-    check.addEventListener("change", () => {
-      task.done = check.checked;
-      update();
-    });
-
-    const text = document.createElement("span");
-    text.textContent = task.text; // textContent is safe from HTML injection
-
-    const del = document.createElement("button");
-    del.textContent = "Delete";
-    del.addEventListener("click", () => {
-      tasks = tasks.filter((t) => t.id !== task.id);
-      update();
-    });
-
-    li.append(check, text, del);
-    list.appendChild(li);
-  });
-
-  const done = tasks.filter((t) => t.done).length;
-  document.getElementById("total").textContent = tasks.length;
-  document.getElementById("completed").textContent = done;
-  document.getElementById("pending").textContent = tasks.length - done;
-  document.getElementById("bar").style.width = tasks.length ? (done / tasks.length) * 100 + "%" : "0";
-  document.getElementById("empty").hidden = tasks.length > 0;
-}
+// Older saved tasks used "done", so convert them to steps
+let tasks = load("taskflow-tasks", []).map((t) => ({ ...t, step: t.step ?? (t.done ? 3 : 0), notes: t.notes ?? [] }));
+let current = null; // task open in the notes page
 
 function update() {
   save("taskflow-tasks", tasks);
   render();
 }
 
-function applyTheme() {
-  document.body.dataset.theme = theme;
-  themeButtons.forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.theme === theme);
-  });
+function render() {
+  $("taskList").replaceChildren(...tasks.map((task) => {
+    const li = make("li", "", task.step === 3 ? "done" : "");
+    const top = make("div", "", "top");
+    top.append(
+      make("span", task.text, "title"),
+      button(`Notes (${task.notes.length})`, () => openNotes(task)),
+      button("Delete", () => { tasks = tasks.filter((t) => t !== task); update(); })
+    );
+
+    const steps = make("div", "", "steps");
+    STEPS.forEach((name, i) => {
+      const label = make("label");
+      const box = make("input");
+      box.type = "checkbox";
+      box.checked = task.step > i;
+      box.addEventListener("change", () => {
+        task.step = box.checked ? i + 1 : i;
+        update();
+      });
+      label.append(box, name);
+      if (i > 0) steps.append(make("span", "→", "muted"));
+      steps.append(label);
+    });
+
+    li.append(top, steps);
+    return li;
+  }));
+
+  const done = tasks.filter((t) => t.step === 3).length;
+  $("total").textContent = tasks.length;
+  $("completed").textContent = done;
+  $("pending").textContent = tasks.length - done;
+  $("bar").style.width = tasks.length ? (done / tasks.length) * 100 + "%" : "0";
 }
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault(); // stop the page from reloading
-  const text = input.value.trim();
+// ---- Notes page ----
+function openNotes(task) {
+  current = task;
+  $("noteTitle").textContent = task.text;
+  $("noteInput").value = "";
+  $("dashboard").hidden = true;
+  $("notesPage").hidden = false;
+  renderNotes();
+}
+function renderNotes() {
+  $("noteList").replaceChildren(...current.notes.map((note) => {
+    const li = make("li");
+    const top = make("div", "", "top");
+    top.append(
+      make("small", new Date(note.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }), "title"),
+      button("Delete", () => {
+        current.notes = current.notes.filter((n) => n !== note);
+        update();
+        renderNotes();
+      })
+    );
+    li.append(make("p", note.text), top);
+    return li;
+  }));
+}
+$("noteForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const text = $("noteInput").value.trim();
   if (!text) return;
-  tasks.push({ id: Date.now(), text: text, done: false });
-  input.value = "";
+  current.notes.unshift({ text, at: Date.now() });
+  $("noteInput").value = "";
+  update();
+  renderNotes();
+});
+$("backBtn").addEventListener("click", () => {
+  $("notesPage").hidden = true;
+  $("dashboard").hidden = false;
+});
+
+$("taskForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const text = $("taskInput").value.trim();
+  if (!text) return;
+  tasks.push({ id: Date.now(), text, step: 0, notes: [] });
+  $("taskInput").value = "";
   update();
 });
 
-themeButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    theme = btn.dataset.theme;
-    save("taskflow-theme", theme);
-    applyTheme();
-  });
-});
+// ---- Themes ----
+function applyTheme(theme) {
+  document.body.dataset.theme = theme;
+  document.querySelectorAll(".themes button").forEach((b) => b.classList.toggle("active", b.dataset.theme === theme));
+  save("taskflow-theme", theme);
+}
+document.querySelectorAll(".themes button").forEach((b) => b.addEventListener("click", () => applyTheme(b.dataset.theme)));
 
-document.getElementById("today").textContent = new Date().toLocaleDateString("en-IN", {
-  weekday: "long", day: "numeric", month: "long"
-});
-
-applyTheme();
-render();
-
-// Demo login: no real check, nothing is saved
-document.getElementById("loginForm").addEventListener("submit", (event) => {
-  event.preventDefault();
-  event.target.reset();
-  document.getElementById("loginPage").hidden = true;
-  document.getElementById("appPage").hidden = false;
-});
-
-// ---- Teddy ----
-const teddy = document.getElementById("teddy");
-const face = document.getElementById("face");
-const mouth = document.getElementById("mouth");
-const bubble = document.getElementById("bubble");
-let teddyX = 0;
-
+// ---- Panda ----
+let pandaX = 0;
 function say(message) {
-  bubble.textContent = message;
-  bubble.classList.toggle("flip", teddyX > teddy.parentElement.clientWidth / 2);
-  bubble.hidden = false;
+  $("bubble").textContent = message;
+  $("bubble").classList.toggle("flip", pandaX > $("panda").parentElement.clientWidth / 2);
+  $("bubble").hidden = false;
 }
 
-// Greet once after login
-document.getElementById("loginForm").addEventListener("submit", () => {
+// Demo login: no real check, nothing is saved
+$("loginForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  event.target.reset();
+  $("loginPage").hidden = true;
+  $("appPage").hidden = false;
   say("Hai! 👋");
   setTimeout(() => say("💭 What are you going to do today?"), 2000);
-  setTimeout(() => (bubble.hidden = true), 7000);
+  setTimeout(() => ($("bubble").hidden = true), 7000);
 });
 
-// Where the face looks for each arrow key
-const looks = {
-  ArrowLeft: [-7, 0],
-  ArrowRight: [7, 0],
-  ArrowUp: [0, -6],
-  ArrowDown: [0, 5]
-};
-
+const looks = { ArrowLeft: [-7, 0], ArrowRight: [7, 0], ArrowUp: [0, -6], ArrowDown: [0, 5] };
 document.addEventListener("keydown", (event) => {
   const look = looks[event.key];
-  const typing = document.activeElement === input && input.value !== "";
-  if (!look || typing || document.getElementById("appPage").hidden) return;
+  const el = document.activeElement;
+  const typing = el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && el.type !== "checkbox" && el.value);
+  if (!look || typing || $("appPage").hidden || $("dashboard").hidden) return;
   event.preventDefault();
-
-  const max = teddy.parentElement.clientWidth - teddy.offsetWidth;
-  teddyX = Math.min(max, Math.max(0, teddyX + look[0] * 3));
-  teddy.style.left = teddyX + "px";
-  face.style.transform = `translate(${look[0]}px, ${look[1]}px)`;
-  mouth.setAttribute("d", "M53 72h14");
-  teddy.querySelector(".body").style.rotate = look[0] + "deg"; // lean that side
+  const max = $("panda").parentElement.clientWidth - $("panda").offsetWidth;
+  pandaX = Math.min(max, Math.max(0, pandaX + look[0] * 3));
+  $("panda").style.left = pandaX + "px";
+  $("face").style.transform = `translate(${look[0]}px, ${look[1]}px)`;
 });
-
-// Key released: look at us and smile
 document.addEventListener("keyup", (event) => {
-  if (!looks[event.key]) return;
-  face.style.transform = "";
-  mouth.setAttribute("d", "M48 69q12 12 24 0");
-  teddy.querySelector(".body").style.rotate = "0deg";
+  if (looks[event.key]) $("face").style.transform = "";
 });
+
+$("today").textContent = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
+applyTheme(load("taskflow-theme", "light"));
+render();
