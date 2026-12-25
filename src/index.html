@@ -4,16 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TaskFlow</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Space+Grotesk:wght@400;700&family=Lora:wght@400;700&family=Comic+Neue:wght@400;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <nav class="themes" aria-label="Choose theme">
+    <button type="button" data-theme="light">Light</button>
+    <button type="button" data-theme="dark">Dark</button>
+    <button type="button" data-theme="nature">Nature</button>
+    <button type="button" data-theme="sunset">Sunset</button>
+  </nav>
+
   <main class="app">
     <header>
       <div>
         <h1>TaskFlow</h1>
         <p id="today"></p>
       </div>
-      <button id="themeBtn" type="button">Dark mode</button>
     </header>
 
     <section class="stats">

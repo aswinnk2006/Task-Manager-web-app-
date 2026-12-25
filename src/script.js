@@ -1,7 +1,7 @@
 const form = document.getElementById("taskForm");
 const input = document.getElementById("taskInput");
 const list = document.getElementById("taskList");
-const themeBtn = document.getElementById("themeBtn");
+const themeButtons = document.querySelectorAll(".themes button");
 
 // Read from LocalStorage (returns the fallback if nothing is saved)
 function load(key, fallback) {
@@ -22,7 +22,7 @@ function save(key, value) {
 }
 
 let tasks = load("taskflow-tasks", []);
-let dark = load("taskflow-dark", false);
+let theme = load("taskflow-theme", "light");
 
 // Draw the task list and update the counts
 function render() {
@@ -69,8 +69,10 @@ function update() {
 }
 
 function applyTheme() {
-  document.body.classList.toggle("dark", dark);
-  themeBtn.textContent = dark ? "Light mode" : "Dark mode";
+  document.body.dataset.theme = theme;
+  themeButtons.forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.theme === theme);
+  });
 }
 
 form.addEventListener("submit", (event) => {
@@ -82,10 +84,12 @@ form.addEventListener("submit", (event) => {
   update();
 });
 
-themeBtn.addEventListener("click", () => {
-  dark = !dark;
-  save("taskflow-dark", dark);
-  applyTheme();
+themeButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    theme = btn.dataset.theme;
+    save("taskflow-theme", theme);
+    applyTheme();
+  });
 });
 
 document.getElementById("today").textContent = new Date().toLocaleDateString("en-IN", {
