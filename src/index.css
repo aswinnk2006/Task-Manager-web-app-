@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+}
+
+[data-theme="light"] {
+  --bg: #eef2f7; --card: #ffffff; --ink: #172033; --muted: #5b6478; --line: #dbe1ec;
+  --accent: #2f5bea; --accent-ink: #ffffff; --accent-soft: #e6ecfd; --danger: #c62828;
+  font-family: Poppins, system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f1624; --card: #182235; --ink: #edf1fa; --muted: #a3adc2; --line: #2b3852;
+  --accent: #6b8cff; --accent-ink: #0f1624; --accent-soft: #24335a; --danger: #ff8a8a;
+  font-family: "Space Grotesk", system-ui, sans-serif; color-scheme: dark;
+}
+[data-theme="nature"] {
+  --bg: #e6f3e8; --card: #fbfffb; --ink: #16351f; --muted: #4a6652; --line: #c4dfc9;
+  --accent: #1f7a3d; --accent-ink: #ffffff; --accent-soft: #d6ecdb; --danger: #b3261e;
+  font-family: Lora, Georgia, serif;
+}
+[data-theme="sunset"] {
+  --bg: #fff0e6; --card: #fffaf6; --ink: #4a1f14; --muted: #7d4a3b; --line: #f1cdb8;
+  --accent: #c2410c; --accent-ink: #ffffff; --accent-soft: #fde0cf; --danger: #a61b1b;
+  font-family: "Comic Neue", "Comic Sans MS", sans-serif;
+}
+
+@utility box {
+  @apply rounded-xl border border-line bg-card px-3 py-2 text-ink;
+}
+
+@layer base {
+  body { @apply min-h-screen bg-bg text-ink antialiased; }
+  input, select, textarea, button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input::placeholder, textarea::placeholder { color: var(--muted); opacity: .8; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-line bg-card px-3 text-sm font-medium text-ink transition-colors hover:bg-accent-soft;
+  }
+  .btn-danger { @apply hover:border-danger hover:text-danger; }
+  .primary {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent px-5 font-semibold text-accent-ink shadow-sm transition hover:brightness-110 active:scale-[.98];
+  }
+  .field {
+    @apply min-h-11 w-full rounded-xl border border-line bg-card px-3 text-ink transition-colors focus-within:border-accent;
+  }
+  .chip {
+    @apply inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-medium text-muted transition-colors hover:text-ink;
+  }
+  .chip[aria-pressed="true"] { @apply border-accent bg-accent text-accent-ink; }
+  .count {
+    @apply inline-grid min-w-5 place-items-center rounded-full bg-accent-soft px-1.5 text-xs text-ink;
+  }
+  .chip[aria-pressed="true"] .count { @apply bg-card/25 text-accent-ink; }
+}
+
+.fade-in { animation: fade-in .35s ease-out both; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

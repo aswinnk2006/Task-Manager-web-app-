@@ -1,45 +1,32 @@
 # TaskFlow
 
-A simple, responsive daily task manager built with HTML, CSS and JavaScript, deployed to GitHub Pages with GitHub Actions.
-
-**Live demo:** https://aswinnk2006.github.io/taskflow/
+A personal task and notes manager built with React, Vite, and Tailwind CSS v4.
 
 ## Features
-- Add, complete and delete tasks
-- Total, completed and pending task counts with a progress bar
-- Tasks saved in the browser using LocalStorage
-- Dark and light mode
-- Works on desktop and mobile
 
-## Tech Stack
-- HTML, CSS, JavaScript
-- Git and GitHub
-- GitHub Actions (CI/CD)
-- GitHub Pages (hosting)
+- Demo login
+- Four selectable themes
+- Responsive, accessible layout for mobile and desktop
+- Progress summary and overdue indicator
+- Task steps, editing, due dates, and priorities
+- Task status filters
+- Search
+- Notes with date and time
+- JSON import and export
+- Local browser storage
 
-## Project Structure
-```
-taskflow/
-├── .github/workflows/ci-cd.yml
-├── src/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-├── .gitignore
-└── README.md
-```
+## Development
 
-## Run Locally
 ```bash
-git clone https://github.com/aswinnk2006/taskflow.git
-cd taskflow
+npm install
+npm run dev
 ```
-Then open `src/index.html` in your browser.
 
-## CI/CD Pipeline
-On every push to `main`:
-1. **Test:** checks the JavaScript syntax and confirms the HTML and CSS files exist.
-2. **Deploy:** publishes the `src/` folder to GitHub Pages if the checks pass.
+## Production build
 
-## Author
-**Aswin Kumar M**, [GitHub](https://github.com/aswinnk2006)
+```bash
+npm run build
+npm run preview
+```
+
+The CI/CD workflow uses Node.js 24 and deploys the generated `dist` folder to GitHub Pages.
