@@ -8,6 +8,17 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <section id="loginPage">
+    <h1>TaskFlow</h1>
+    <p>Plan your day. Finish what matters.</p>
+    <form id="loginForm">
+      <input type="email" placeholder="Email" aria-label="Email" autocomplete="off">
+      <input type="password" placeholder="Password" aria-label="Password" autocomplete="off">
+      <button type="submit">Login</button>
+    </form>
+  </section>
+
+  <div id="appPage" hidden>
   <nav class="themes" aria-label="Choose theme">
     <button type="button" data-theme="light">Light</button>
     <button type="button" data-theme="dark">Dark</button>
@@ -39,6 +50,7 @@
     <ul id="taskList"></ul>
     <p id="empty">No tasks yet. Add your first one above.</p>
   </main>
+  </div>
 
   <script src="script.js"></script>
 </body>

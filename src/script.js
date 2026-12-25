@@ -98,3 +98,11 @@ document.getElementById("today").textContent = new Date().toLocaleDateString("en
 
 applyTheme();
 render();
+
+// Demo login: no real check, nothing is saved
+document.getElementById("loginForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  event.target.reset();
+  document.getElementById("loginPage").hidden = true;
+  document.getElementById("appPage").hidden = false;
+});

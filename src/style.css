@@ -146,3 +146,16 @@ li button:hover { color: #e5484d; border-color: #e5484d; }
 @media (max-width: 860px) {
   .themes { position: static; transform: none; flex-direction: row; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
 }
+
+/* Login page */
+#loginPage { max-width: 360px; margin: 15vh auto 0; text-align: center; }
+#loginPage p { color: var(--muted); margin: 6px 0 24px; }
+#loginForm { flex-direction: column; }
+#loginForm input {
+  font: inherit;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+}
