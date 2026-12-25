@@ -37,21 +37,31 @@
     <div class="track">
       <div id="teddy">
         <div id="bubble" aria-live="polite" hidden></div>
-        <svg viewBox="0 0 80 80" role="img" aria-label="Teddy bear">
-          <g class="fur">
-            <circle cx="22" cy="14" r="10"/><circle cx="58" cy="14" r="10"/>
-            <ellipse cx="40" cy="60" rx="20" ry="17"/>
-            <circle cx="19" cy="56" r="7"/><circle cx="61" cy="56" r="7"/>
-            <circle cx="28" cy="73" r="7"/><circle cx="52" cy="73" r="7"/>
-            <circle cx="40" cy="28" r="23"/>
+        <svg class="body" viewBox="0 0 120 130" role="img" aria-label="Teddy bear">
+          <defs>
+            <radialGradient id="furShade" cx="40%" cy="30%" r="75%">
+              <stop offset="0" style="stop-color:var(--soft)"/>
+              <stop offset="0.45" style="stop-color:var(--fur)"/>
+              <stop offset="1" style="stop-color:var(--deep)"/>
+            </radialGradient>
+          </defs>
+          <g fill="url(#furShade)">
+            <path d="M8 130Q10 72 60 70t52 60z"/>
+            <circle cx="28" cy="22" r="14"/><circle cx="92" cy="22" r="14"/>
+            <path d="M60 10C92 10 100 34 97 55S82 86 60 86 26 76 23 55 28 10 60 10z"/>
           </g>
-          <ellipse class="soft" cx="40" cy="36" rx="11" ry="9"/>
-          <path class="bow" d="M40 51 28 45v12zM40 51l12-6v12z"/>
+          <circle cx="28" cy="22" r="6" class="soft"/><circle cx="92" cy="22" r="6" class="soft"/>
           <g id="face">
-            <g class="eyes"><circle cx="31" cy="26" r="3"/><circle cx="49" cy="26" r="3"/></g>
-            <ellipse cx="40" cy="33" rx="4" ry="3"/>
-            <path id="mouth" d="M35 39q5 4 10 0" fill="none" stroke="#2b1a12" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="60" cy="63" rx="20" ry="16" class="soft"/>
+            <path d="M36 37l16 5M84 37l-16 5" stroke="#1d110a" stroke-width="5" stroke-linecap="round"/>
+            <g class="eyes"><circle cx="45" cy="48" r="4"/><circle cx="75" cy="48" r="4"/></g>
+            <path d="M51 55q9-6 18 0-3 9-9 9t-9-9z"/>
+            <path id="mouth" d="M51 71q9 5 18 0" fill="none" stroke="#1d110a" stroke-width="2.5" stroke-linecap="round"/>
           </g>
+        </svg>
+        <svg class="paws" viewBox="0 0 120 130" aria-hidden="true">
+          <g class="paw"><ellipse cx="20" cy="94" rx="15" ry="11"/><path d="M14 98v7M20 99v7M26 98v7"/></g>
+          <g class="paw"><ellipse cx="100" cy="94" rx="15" ry="11"/><path d="M94 98v7M100 99v7M106 98v7"/></g>
         </svg>
       </div>
     </div>

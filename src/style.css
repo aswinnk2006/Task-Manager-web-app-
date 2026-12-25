@@ -166,19 +166,27 @@ body[data-theme="dark"] { --fur: #8c7ae6; --soft: #ddd6ff; }
 body[data-theme="nature"] { --fur: #8a6a3f; --soft: #e8dcb8; }
 body[data-theme="sunset"] { --fur: #e07a5f; --soft: #ffe0cc; }
 
-.track { position: relative; height: 80px; margin-top: 70px; }
-#teddy { position: absolute; left: 0; bottom: -4px; width: 80px; transition: left 0.15s linear; }
-#teddy svg { display: block; animation: breathe 2s ease-in-out infinite; }
-.fur { fill: var(--fur); }
+body { --deep: #5a3416; }
+body[data-theme="dark"] { --deep: #3f3191; }
+body[data-theme="nature"] { --deep: #47321a; }
+body[data-theme="sunset"] { --deep: #8f3d2b; }
+
+.track { position: relative; height: 90px; margin-top: 60px; }
+.stats { position: relative; z-index: 1; } /* box is in front of the teddy */
+#teddy { position: absolute; left: 0; bottom: -40px; width: 120px; height: 130px; transition: left 0.15s linear; }
+#teddy svg { position: absolute; inset: 0; }
+#teddy .body { animation: peek 6s ease-in-out infinite; transition: rotate 0.2s; transform-origin: bottom; }
+#teddy .paws { z-index: 2; } /* paws hold the edge of the box */
 .soft { fill: var(--soft); }
-.bow { fill: var(--accent); }
-#face { fill: #2b1a12; transition: transform 0.2s; }
-.eyes { animation: blink 4s infinite; transform-origin: 40px 26px; }
+.paw { fill: var(--fur); stroke: var(--deep); stroke-width: 2; stroke-linecap: round; }
+#face { fill: #1d110a; transition: transform 0.2s; }
+.eyes { animation: blink 4s infinite; transform-origin: 60px 48px; }
 
 #bubble {
   position: absolute;
-  bottom: 90px;
-  left: 30px;
+  bottom: 135px;
+  left: 60px;
+  z-index: 3;
   width: max-content;
   max-width: 180px;
   padding: 10px 16px;
@@ -199,5 +207,5 @@ body[data-theme="sunset"] { --fur: #e07a5f; --soft: #ffe0cc; }
 }
 #bubble.flip::after { left: auto; right: 20px; }
 
-@keyframes breathe { 50% { transform: translateY(-4px); } }
+@keyframes peek { 0%, 60%, 100% { transform: translateY(0); } 70%, 80% { transform: translateY(34px); } }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }

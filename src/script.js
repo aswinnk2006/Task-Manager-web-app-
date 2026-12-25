@@ -145,12 +145,14 @@ document.addEventListener("keydown", (event) => {
   teddyX = Math.min(max, Math.max(0, teddyX + look[0] * 3));
   teddy.style.left = teddyX + "px";
   face.style.transform = `translate(${look[0]}px, ${look[1]}px)`;
-  mouth.setAttribute("d", "M36 40q4 2 8 0");
+  mouth.setAttribute("d", "M53 72h14");
+  teddy.querySelector(".body").style.rotate = look[0] + "deg"; // lean that side
 });
 
 // Key released: look at us and smile
 document.addEventListener("keyup", (event) => {
   if (!looks[event.key]) return;
   face.style.transform = "";
-  mouth.setAttribute("d", "M32 39q8 9 16 0");
+  mouth.setAttribute("d", "M48 69q12 12 24 0");
+  teddy.querySelector(".body").style.rotate = "0deg";
 });
