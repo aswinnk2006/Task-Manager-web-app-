@@ -159,3 +159,45 @@ li button:hover { color: #e5484d; border-color: #e5484d; }
   background: var(--card);
   color: var(--text);
 }
+
+/* Teddy */
+body { --fur: #b7793f; --soft: #f3d9b5; }
+body[data-theme="dark"] { --fur: #8c7ae6; --soft: #ddd6ff; }
+body[data-theme="nature"] { --fur: #8a6a3f; --soft: #e8dcb8; }
+body[data-theme="sunset"] { --fur: #e07a5f; --soft: #ffe0cc; }
+
+.track { position: relative; height: 80px; margin-top: 70px; }
+#teddy { position: absolute; left: 0; bottom: -4px; width: 80px; transition: left 0.15s linear; }
+#teddy svg { display: block; animation: breathe 2s ease-in-out infinite; }
+.fur { fill: var(--fur); }
+.soft { fill: var(--soft); }
+.bow { fill: var(--accent); }
+#face { fill: #2b1a12; transition: transform 0.2s; }
+.eyes { animation: blink 4s infinite; transform-origin: 40px 26px; }
+
+#bubble {
+  position: absolute;
+  bottom: 90px;
+  left: 30px;
+  width: max-content;
+  max-width: 180px;
+  padding: 10px 16px;
+  background: var(--card);
+  border: 2px solid var(--accent);
+  border-radius: 24px;
+}
+#bubble.flip { left: auto; right: 30px; }
+#bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 20px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+}
+#bubble.flip::after { left: auto; right: 20px; }
+
+@keyframes breathe { 50% { transform: translateY(-4px); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }

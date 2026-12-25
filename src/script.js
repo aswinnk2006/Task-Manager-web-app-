@@ -106,3 +106,51 @@ document.getElementById("loginForm").addEventListener("submit", (event) => {
   document.getElementById("loginPage").hidden = true;
   document.getElementById("appPage").hidden = false;
 });
+
+// ---- Teddy ----
+const teddy = document.getElementById("teddy");
+const face = document.getElementById("face");
+const mouth = document.getElementById("mouth");
+const bubble = document.getElementById("bubble");
+let teddyX = 0;
+
+function say(message) {
+  bubble.textContent = message;
+  bubble.classList.toggle("flip", teddyX > teddy.parentElement.clientWidth / 2);
+  bubble.hidden = false;
+}
+
+// Greet once after login
+document.getElementById("loginForm").addEventListener("submit", () => {
+  say("Hai! 👋");
+  setTimeout(() => say("💭 What are you going to do today?"), 2000);
+  setTimeout(() => (bubble.hidden = true), 7000);
+});
+
+// Where the face looks for each arrow key
+const looks = {
+  ArrowLeft: [-7, 0],
+  ArrowRight: [7, 0],
+  ArrowUp: [0, -6],
+  ArrowDown: [0, 5]
+};
+
+document.addEventListener("keydown", (event) => {
+  const look = looks[event.key];
+  const typing = document.activeElement === input && input.value !== "";
+  if (!look || typing || document.getElementById("appPage").hidden) return;
+  event.preventDefault();
+
+  const max = teddy.parentElement.clientWidth - teddy.offsetWidth;
+  teddyX = Math.min(max, Math.max(0, teddyX + look[0] * 3));
+  teddy.style.left = teddyX + "px";
+  face.style.transform = `translate(${look[0]}px, ${look[1]}px)`;
+  mouth.setAttribute("d", "M36 40q4 2 8 0");
+});
+
+// Key released: look at us and smile
+document.addEventListener("keyup", (event) => {
+  if (!looks[event.key]) return;
+  face.style.transform = "";
+  mouth.setAttribute("d", "M32 39q8 9 16 0");
+});
