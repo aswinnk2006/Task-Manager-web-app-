@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <h1>TaskFlow</h1>
+        <p id="today"></p>
+      </div>
+      <button id="themeBtn" type="button">Dark mode</button>
+    </header>
+
+    <section class="stats">
+      <div><strong id="total">0</strong><span>Total tasks</span></div>
+      <div><strong id="completed">0</strong><span>Completed</span></div>
+      <div><strong id="pending">0</strong><span>Pending</span></div>
+    </section>
+
+    <div class="progress"><div id="bar"></div></div>
+
+    <form id="taskForm">
+      <input id="taskInput" type="text" placeholder="What do you need to do?" aria-label="New task" maxlength="100" autocomplete="off">
+      <button type="submit">Add task</button>
+    </form>
+
+    <ul id="taskList"></ul>
+    <p id="empty">No tasks yet. Add your first one above.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

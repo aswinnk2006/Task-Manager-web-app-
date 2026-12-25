@@ -1,0 +1,117 @@
+:root {
+  --bg: #eef2f7;
+  --card: #ffffff;
+  --text: #172033;
+  --muted: #64708a;
+  --line: #dbe1ec;
+  --accent: #2f5bea;
+  --done: #13865f;
+}
+
+body.dark {
+  --bg: #101828;
+  --card: #1b253a;
+  --text: #edf1fa;
+  --muted: #9aa6c0;
+  --line: #2e3a55;
+  --accent: #5b82ff;
+  --done: #3fcf98;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+
+.app { max-width: 640px; margin: 0 auto; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+h1 { font-size: 2rem; }
+header p, .stats span, #empty { color: var(--muted); }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 10px 16px;
+}
+
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.stats div { padding: 18px; }
+.stats div + div { border-left: 1px solid var(--line); }
+.stats strong { display: block; font-size: 2rem; }
+
+.progress {
+  height: 8px;
+  background: var(--line);
+  border-radius: 99px;
+  margin: 16px 0 24px;
+  overflow: hidden;
+}
+
+#bar { height: 100%; width: 0; background: var(--done); transition: width 0.3s; }
+
+form { display: flex; gap: 10px; margin-bottom: 16px; }
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+}
+
+form button { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+ul { list-style: none; }
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+
+li input { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--done); }
+li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+li.done span { text-decoration: line-through; color: var(--muted); }
+li button { padding: 6px 12px; color: var(--muted); }
+li button:hover { color: #e5484d; border-color: #e5484d; }
+
+#empty { text-align: center; padding: 32px 0; }
+
+@media (max-width: 480px) {
+  form { flex-direction: column; }
+  .stats div { padding: 12px; }
+}
